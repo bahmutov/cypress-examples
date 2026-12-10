@@ -55,9 +55,9 @@
     "chai-each": "^0.0.1",
     "chai-sorted": "^0.2.0",
     "common-tags": "1.8.0",
-    "cypress": "16.5.0",
+    "cypress": "16.5.1",
     "cypress-book": "1.5.0",
-    "cypress-map": "1.57.1",
+    "cypress-map": "1.59.0",
     "cypress-markdown-preprocessor": "1.11.0",
     "cypress-real-events": "^1.15.1",
     "cypress-recurse": "^1.37.2",
@@ -86,5 +86,8 @@
     "*.{js,md}": [
       "prettier --write"
     ]
+  },
+  "allowScripts": {
+    "cypress": true
   }
 }
