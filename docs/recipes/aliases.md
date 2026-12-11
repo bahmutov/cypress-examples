@@ -73,6 +73,53 @@ cy.get('#total')
 
 See the above test explained in the video [Use Multiple Aliases To Avoid Pyramid of Doom Callbacks](https://youtu.be/0LLsdI0o9Iw).
 
+## using cy.aliases
+
+If you are using [cypress-map](https://github.com/bahmutov/cypress-map) plugin, there is a convenient query `cy.aliases`
+
+<!-- fiddle Multiple aliases using cy.aliases -->
+
+```html
+<style>
+  .dollars::before {
+    content: '$';
+    margin-right: 2px;
+  }
+  .dollars {
+    width: 6rem;
+    text-align: right;
+  }
+</style>
+<div id="subtotal" class="dollars">20.15</div>
+<div id="tax" class="dollars">1.70</div>
+<div id="tip" class="dollars">3.00</div>
+<div id="total" class="dollars">24.85</div>
+```
+
+Let's get the amounts, then compare the totals
+
+```js
+cy.get('#subtotal')
+  .invoke('text')
+  .then(parseFloat)
+  .as('subtotal')
+cy.get('#tax').invoke('text').then(parseFloat).as('tax')
+cy.get('#tip').invoke('text').then(parseFloat).as('tip')
+cy.get('#total').invoke('text').then(parseFloat).as('total')
+
+// using cy.aliases to get all aliases at once
+cy.aliases(['@subtotal', '@tax', '@tip', '@total']).spread(
+  (subtotal, tax, tip, total) => {
+    expect(total, 'total').to.be.closeTo(
+      subtotal + tax + tip,
+      0.01,
+    )
+  },
+)
+```
+
+<!-- fiddle-end -->
+
 ## Element is delayed
 
 <!-- fiddle Element creation is delayed -->
