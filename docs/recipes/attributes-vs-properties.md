@@ -6,6 +6,8 @@ What is the difference?
 
 📺 Watch this recipe explained in the video [Attributes Vs Properties](https://youtu.be/48fmryvaTNE).
 
+## Attributes vs properties
+
 An HTML element on the page has _attributes_ which are always string values:
 
 <!-- fiddle Attributes vs properties -->
@@ -75,8 +77,49 @@ cy.get('#example').invoke('prop', 'checked').should('be.true')
 
 <!-- fiddle-end -->
 
+## Get a style property
+
+Let's access the `style` object of a HTML element. In the `style` object, let's confirm the `color` property. We can use a chain of `have.prop` and `have.property` assertions.
+
+<!-- fiddle Get a style property -->
+
+```html
+<div id="greeting" style="color: red">Hello</div>
+```
+
+```js
+cy.get('#greeting')
+  .should('have.prop', 'style') // yields the entire "style" object
+  .should('have.property', 'color') // yields the "style.color" property
+  .should('equal', 'red') // checks the value
+```
+
+<!-- fiddle-end -->
+
+## Get a CSS variable
+
+If the `style` object includes a [CSS variable](https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Cascading_variables/Using_custom_properties), we cannot get its value via property access, we need to call the `getPropertyValue` method:
+
+<!-- fiddle Get a CSS variable -->
+
+```html
+<div id="greeting" style="--greeting-color: red">Hello</div>
+```
+
+Let's confirm the value of the `--greeting-color` CSS variable.
+
+```js
+cy.get('#greeting')
+  .should('have.prop', 'style') // yields the entire "style" object
+  .invoke('getPropertyValue', '--greeting-color') // yields the CSS variable
+  .should('equal', 'red') // checks the value
+```
+
+<!-- fiddle-end -->
+
 ## See also
 
 - [`.prop() vs .attr()`](https://stackoverflow.com/questions/5874652/prop-vs-attr)
 - [Attributes are equal](./attributes-are-equal.md)
 - [Element Attributes](./element-attributes.md)
+- [CSS variables](./css-variables.md)
