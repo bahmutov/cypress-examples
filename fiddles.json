@@ -2130,6 +2130,18 @@
     "url": "https://glebbahmutov.com/cypress-examples/recipes/attributes-vs-properties.html"
   },
   {
+    "title": "Attributes Vs Properties Get a style property",
+    "filename": "docs/recipes/attributes-vs-properties.md",
+    "created": "2024-01-05T19:35:38.000Z",
+    "url": "https://glebbahmutov.com/cypress-examples/recipes/attributes-vs-properties.html"
+  },
+  {
+    "title": "Attributes Vs Properties Get a CSS variable",
+    "filename": "docs/recipes/attributes-vs-properties.md",
+    "created": "2024-01-05T19:35:38.000Z",
+    "url": "https://glebbahmutov.com/cypress-examples/recipes/attributes-vs-properties.html"
+  },
+  {
     "title": "Bootstrap Version Bootstrap 4 or 5",
     "filename": "docs/recipes/bootstrap-version.md",
     "created": "2023-05-22T23:02:56.000Z",
@@ -2668,6 +2680,18 @@
     "filename": "docs/recipes/css-examples.md",
     "created": "2020-12-21T21:16:10.000Z",
     "url": "https://glebbahmutov.com/cypress-examples/recipes/css-examples.html"
+  },
+  {
+    "title": "CSS Variables Element's own CSS variable",
+    "filename": "docs/recipes/css-variables.md",
+    "created": "2026-12-14T14:44:12.000Z",
+    "url": "https://glebbahmutov.com/cypress-examples/recipes/css-variables.html"
+  },
+  {
+    "title": "CSS Variables Ancestor's CSS variable",
+    "filename": "docs/recipes/css-variables.md",
+    "created": "2026-12-14T14:44:12.000Z",
+    "url": "https://glebbahmutov.com/cypress-examples/recipes/css-variables.html"
   },
   {
     "title": "Custom Command With Snapshots Custom command with snapshots",
